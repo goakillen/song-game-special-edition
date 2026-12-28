@@ -88,6 +88,11 @@
     publish();
   }
 
+  // Moves the music phone's teams to another phone, so the music phone can stay face down.
+  function playHere(to) {
+    app.state.teams.filter(t => t.device === app.musicDev).forEach(t => perform({ type: 'takeOver', team: t.id, device: to }, device));
+  }
+
   function cue() {
     if (app.state.phase === 'over' || !app.state.current) return M.stop();
     const src = M.load(app.state.current);
@@ -108,6 +113,7 @@
         if (d.t === 'hello') return app.net.send(dev, { t: 'state', view: E.view(app.state, dev), sound: soundFor(dev), away: away() });
         try {
           if (d.t === 'music') { app.musicDev = dev; publish(); }
+          else if (d.t === 'playHere') playHere(dev);
           else if (d.t === 'sound') {
             if (!app.state.teams.some((t, i) => t.device === dev && i === app.state.turn)) throw new Error('Only the team whose turn it is can control the music.');
             M.control(d.what);
@@ -221,11 +227,18 @@
     ${btn('leave', host ? 'Close the room' : 'Leave', 'quiet')}`;
   }
 
+  const playForThem = () => btn('playHere', `Play for ${esc(app.sound.owner)} on this phone`);
+  const hideTitle = () => `<details id="hideTitle" ${ui.hideTitle ? 'open' : ''}><summary>Hide the title on this phone</summary><div style="display:grid;gap:10px">
+    <p><b>Samsung:</b> open Settings, search for "Live notifications" and turn off "Media player".</p>
+    <p><b>Other Android phones:</b> in the browser menu, tap "Add to Home screen" and open the game from there. It then covers the top bar.</p>
+    <p><b>iPhone:</b> after the song starts, swipe from right to left across the black island at the top. It comes back after a few minutes.</p></div></details>`;
+
   // Where Spotify songs are played from.
   function musicPhone() {
     const s = app.sound;
     return `<div class="panel"><h2>Music phone</h2><p>${s.here ? 'Spotify songs play on this phone.' : `Spotify songs play on ${s.team ? esc(s.owner) + "'s phone" : s.owner}.`}</p>
-    ${s.here && s.team ? '<p class="small soft">A spare phone without a team is better, because the title shows on the phone that plays.</p>' : ''}${s.here ? '' : btn('musicHere', 'Play the music on this phone')}</div>`;
+    ${s.here && s.team ? `<p><b>The title can show at the top of this phone.</b> To keep it secret, leave this phone face down and use another one for ${esc(s.owner)}: open the room there and tap "Play for ${esc(s.owner)} on this phone".</p>` : ''}
+    ${s.here ? hideTitle() : `${s.team ? playForThem() : ''}${btn('musicHere', 'Play the music on this phone')}`}</div>`;
   }
 
   let qrCache = {};
@@ -259,7 +272,7 @@
       if (app.count) return `<div class="count">${app.count}</div><h2 class="center">Turn this phone over</h2>`;
       ctl = `${btn('spotify', opened ? 'Play it again in Spotify' : 'Play in Spotify', opened ? '' : 'main', `data-v="${key}"`)}<p class="small soft center">You get 3 seconds to turn this phone face down. The title shows on it while the song plays.</p>
       ${opened ? `<p class="small center">Nothing happened? <a href="${esc(s.link)}" target="_blank" rel="noopener">Open the song directly</a></p>` : ''}`;
-    } else if (s.byHand) ctl = `<p class="soft center">${s.lost ? 'The music phone has lost its connection. The host can choose another one.' : `The song plays from ${s.team ? esc(s.owner) + "'s phone" : s.owner}.`}</p>`;
+    } else if (s.byHand) ctl = `<p class="soft center">${s.lost ? 'The music phone has lost its connection. The host can choose another one.' : `The song plays from ${s.team ? esc(s.owner) + "'s phone" : s.owner}.`}</p>${s.team ? playForThem() : ''}`;
     else if (may) ctl = `<div class="row">${btn('restart', 'From start')}${btn('toggle', s.playing ? 'Pause' : 'Play', s.playing ? '' : 'main')}${btn('forward', '+20 s')}</div>`;
     return `<div class="disc ${s.playing ? 'spin' : ''}" role="img" aria-label="Hidden song, ${s.playing ? 'playing' : 'paused'}"></div>${ctl}`;
   }
@@ -405,6 +418,7 @@
     start: () => move({ type: 'start', songs: readySongs() }),
     slot: d => { ui[d.pick] = +d.v; render(); },
     musicHere: () => { if (app.role === 'host') { app.musicDev = device; publish(); } else app.net.send({ t: 'music' }); },
+    playHere: () => { if (app.role === 'host') playHere(device); else app.net.send({ t: 'playHere' }); },
     spotify: d => {
       // Counts down first, then opens the Spotify app. The browser still accepts this as part of the tap.
       const s = { ...app.sound }, android = /Android/i.test(navigator.userAgent);
@@ -451,7 +465,7 @@
     const a = { code: 'join', name: 'addTeam', tie: 'tieYear' }[e.target.id];
     if (a) { e.preventDefault(); document.querySelector(`[data-a="${a}"]`)?.click(); }
   });
-  document.addEventListener('toggle', e => { if (e.target.id === 'hostMenu') ui.menu = e.target.open; if (e.target.id === 'allLines') ui.showAll = e.target.open; }, true);
+  document.addEventListener('toggle', e => { if (e.target.id === 'hostMenu') ui.menu = e.target.open; if (e.target.id === 'hideTitle') ui.hideTitle = e.target.open; if (e.target.id === 'allLines') ui.showAll = e.target.open; }, true);
 
   $('#pickMusic').addEventListener('change', async e => {
     const list = [...e.target.files]; e.target.value = '';

@@ -24,8 +24,20 @@ Spotify installed and signed in.
 
 Tap "Play in Spotify" and turn the phone face down before the 3 seconds are over.
 The song's title shows on that phone, so nobody should look at it until the reveal.
-That is why a spare phone is best: open the game on it, join the room without adding a
-team, and tap "Play the music on this phone".
+
+Many phones also show the title or the album cover at the top of the screen, even after
+you leave Spotify. So the music phone should stay face down until the reveal:
+- Best: use a spare phone, tablet or laptop. Open the game on it, join the room without
+  adding a team, and tap "Play the music on this phone".
+- No spare one: the owner's team plays on somebody else's phone. On that phone, tap
+  "Play for (team) on this phone". Turn the music phone up only to start the next song.
+
+If you still want to look at the music phone while a song plays:
+- Samsung: open Settings, search for "Live notifications", turn off "Media player".
+- Other Android phones: in the browser menu tap "Add to Home screen" and open the game
+  from there. It then covers the top bar.
+- iPhone: swipe from right to left across the black island at the top. It comes back
+  after a few minutes.
 
 If Spotify opens but stays silent, press play in Spotify without reading the title out.
 If nothing opens, use the link "Open the song directly" under the button.
@@ -126,6 +138,7 @@ engine.js    the rules: placing, challenges, votes, tokens, winning, reading son
 music.js     finds and plays a song, and reads details from music files
 net.js       connects the phones to the host
 app.js       the screens and buttons
+manifest.json and the two icons    let the game be added to the home screen
 songs.txt    the built-in songs, sorted into music sets
 vendor/      two free libraries: PeerJS (connection) and qrcode-generator (QR code)
 fonts/       the two typefaces, Bowlby One and Rubik
