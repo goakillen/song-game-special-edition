@@ -79,13 +79,14 @@ MUSIC SETS
 The host switches sets on and off in the room before the game starts. "Only 2000 and
 newer" can be combined with any set. The phone remembers your choice.
 
-The game comes with three sets: Latin, USA and World hits. To make a new set, write its
+The game comes with four sets: Latin, USA, World hits and Los 70 Perú. To make a new set, write its
 name in square brackets on its own line and put its songs below it:
 
     [Balkan]
     1999 | Artist | Title | Spotify link
 
-The new set then shows up in the room by itself.
+The new set then shows up in the room by itself. A song can be in several sets: repeat its
+line under each heading. The game still plays it only once.
 
 
 ADDING SONGS

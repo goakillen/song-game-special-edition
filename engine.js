@@ -311,7 +311,7 @@
 
   // Reads a song list. A line like [Latin] puts the songs below it in that set.
   function parseSongs(txt) {
-    const songs = [], errors = [], seen = new Set();
+    const songs = [], errors = [], seen = new Map();
     let set = '';
     String(txt).replace(/^\uFEFF/, '').split(/\r?\n/).forEach((raw, i) => {
       const line = raw.trim();
@@ -330,9 +330,15 @@
       const year = toYear(y);
       if (!year || !clean(artist) || !clean(title)) { errors.push({ line: i + 1, text: line }); return; }
       const key = norm(artist) + '|' + norm(title);
-      if (key !== '|' && seen.has(key)) return;
-      seen.add(key);
-      songs.push({ year, artist: clean(artist), title: clean(title), src: clean(src), ...(set && { set }) });
+      const twin = key !== '|' && seen.get(key);
+      if (twin) {
+        // The same song under another heading belongs to both sets.
+        if (set && !(twin.sets || []).includes(set)) twin.sets = [...(twin.sets || []), set];
+        return;
+      }
+      const song = { year, artist: clean(artist), title: clean(title), src: clean(src), ...(set && { sets: [set] }) };
+      seen.set(key, song);
+      songs.push(song);
     });
     return { songs, errors };
   }
@@ -364,10 +370,10 @@
     const at = new Map(list.map((s, i) => [key(s), i]));
     for (const s of parseSongs(own).songs) {
       const i = key(s) === '|' ? undefined : at.get(key(s));
-      if (i === undefined) list.push({ ...s, set: s.set || 'My songs' });
-      else list[i] = { ...s, src: s.src || list[i].src, set: s.set || list[i].set || 'My songs' };
+      if (i === undefined) list.push(s);
+      else list[i] = { ...s, src: s.src || list[i].src, sets: [...new Set([...(list[i].sets || []), ...(s.sets || [])])] };
     }
-    return list.map(s => ({ ...s, set: s.set || 'My songs' }));
+    return list.map(s => ({ ...s, sets: s.sets && s.sets.length ? s.sets : ['My songs'] }));
   }
 
   // Reads a playlist saved by Exportify. The year is the album's, so it can be a later release.

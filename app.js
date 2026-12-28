@@ -48,7 +48,7 @@
   const RECENT = 2000;
   const allSongs = () => E.allSongs(app.builtIn, app.listText).filter(s => M.source(s));
   const inYears = s => !app.recent || s.year >= RECENT;
-  const readySongs = () => allSongs().filter(s => inYears(s) && !app.off.includes(s.set));
+  const readySongs = () => allSongs().filter(s => inYears(s) && s.sets.some(x => !app.off.includes(x)));
   const save = () => { if (app.role === 'host') store.set('game', { code: app.code, state: app.state, musicDev: app.musicDev }); };
 
   // Only the phone that plays the music gets the Spotify link.
@@ -198,7 +198,7 @@
     <div class="row">${btn('import', 'Open a .txt or .csv file')}${btn('export', 'Save as .txt')}</div>`;
   }
 
-  const countSets = list => [...list.reduce((m, s) => m.set(s.set, (m.get(s.set) || 0) + 1), new Map())];
+  const countSets = list => [...list.reduce((m, s) => { s.sets.forEach(x => m.set(x, (m.get(x) || 0) + 1)); return m; }, new Map())];
 
   // The music sets that the host switches on and off.
   function setPicker(n, teams) {

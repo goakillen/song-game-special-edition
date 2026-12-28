@@ -1,5 +1,6 @@
 # One song per line:  year | artist | title | Spotify link
 # A line like [Latin] starts a music set. Every song below it belongs to that set.
+# A song can be in several sets: repeat its line under each one. The game still plays it only once.
 # Use the year this version first came out. For a cover or remix, that is the year of the cover or remix.
 # Lines that start with # are ignored.
 
@@ -128,3 +129,64 @@
 2013 | Avicii | Wake Me Up | https://open.spotify.com/track/0nrRP2bk19rLc0orkWPQk2
 2017 | Ed Sheeran | Shape of You | https://open.spotify.com/track/7qiZfU4dY1lWllzX7mPBI3
 2019 | The Weeknd | Blinding Lights | https://open.spotify.com/track/0sf12qNH5qcw8qpgymFOqD
+
+[Los 70 Perú]
+1961 | Enrique Guzmán | Tu Cabeza en Mi Hombro | https://open.spotify.com/track/2PhhCsmI0kRNjXu797NZtY
+1964 | Leo Dan | Cómo Te Extraño Mi Amor | https://open.spotify.com/track/5ozZHuU1nWqq2UaFM9xa5A
+1964 | Stan Getz, João Gilberto, Astrud Gilberto | The Girl from Ipanema | https://open.spotify.com/track/6gfKHUGFBRiGe3bqmnOqFR
+1964 | Otis Redding | Stand by Me | https://open.spotify.com/track/1aj4GXfmEYXfdVZohCpNKu
+1965 | James Brown & The Famous Flames | I Got You (I Feel Good) | https://open.spotify.com/track/0rTkE0FmT4zT2xL6GXwosU
+1965 | The Rolling Stones | (I Can't Get No) Satisfaction | https://open.spotify.com/track/2PzU4IB8Dr6mxV3lHuaG34
+1965 | The Mamas & the Papas | California Dreamin' | https://open.spotify.com/track/63rva3TBizr6x1Yp5uwKfD
+1967 | Louis Armstrong | What a Wonderful World | https://open.spotify.com/track/29U7stRjqHU6rMiS8BfaI9
+1967 | The Beatles | All You Need Is Love | https://open.spotify.com/track/3xMSaDC9TU6AQJIsxQB7MK
+1968 | Los Iracundos | Puerto Montt | https://open.spotify.com/track/4Q60UejZBBVsuMiTPJ6GYS
+1968 | Barbra Streisand, Omar Sharif | You Are Woman, I Am Man | https://open.spotify.com/track/6PfB7lHmpy5NHTroYwjfLG
+1968 | Aretha Franklin | I Say a Little Prayer | https://open.spotify.com/track/3NfxSdJnVdon1axzloJgba
+1968 | Leonardo Favio | Ella... Ella Ya Me Olvidó, Yo la Recuerdo Ahora | https://open.spotify.com/track/2IG7Gl8zcAJiYcZBKMvdWD
+1969 | Mercedes Sosa | Alfonsina y el Mar | https://open.spotify.com/track/7aQUylpLZdnsSBDNFPXPyY
+1969 | Sandro | Rosa... Rosa | https://open.spotify.com/track/2xWNLtRPgcQwjTWjhncnJF
+1969 | Simon & Garfunkel | The Boxer | https://open.spotify.com/track/76TZCvJ8GitQ2FA1q5dKu0
+1970 | Creedence Clearwater Revival | Have You Ever Seen the Rain | https://open.spotify.com/track/2LawezPeJhN4AWuSB0GtAU
+1970 | José José | El Triste | https://open.spotify.com/track/0aTMBEfPCCkKkneU6gLmDD
+1970 | Los Destellos | Elsa | https://open.spotify.com/track/5NKsz3ZklHNHbCVxMHiFU7
+1970 | Los Ángeles Negros | Y Volveré | https://open.spotify.com/track/4c307EUgnx8a4X28DlkUoa
+1970 | George Harrison | My Sweet Lord | https://open.spotify.com/track/1chu8wc9zbNqTQ2ahROys1
+1970 | Cat Stevens | Wild World | https://open.spotify.com/track/269OfNY9Je1QWaDnu31KKp
+1971 | America | A Horse with No Name | https://open.spotify.com/track/54eZmuggBFJbV7k248bTTt
+1971 | John Lennon | Imagine | https://open.spotify.com/track/7pKfPomDEeI4TPT6EOYjn9
+1971 | Alberto Cortez | No Soy de Aquí | https://open.spotify.com/track/54vgIR3osHwRywPcBxVrv3
+1971 | Led Zeppelin | Stairway to Heaven | https://open.spotify.com/track/5CQ30WqJwcep0pYcV4AMNc
+1971 | Joan Manuel Serrat | Mediterráneo | https://open.spotify.com/track/7Bewui7KtaMzROeteRitRz
+1972 | Palito Ortega | Prometimos No Llorar | https://open.spotify.com/track/146juSboNtWC5Ba5e6poPO
+1972 | Nino Bravo | Un Beso y una Flor | https://open.spotify.com/track/5IU4JO2cpa0wPK8oQWFfCr
+1973 | The Doobie Brothers | Long Train Runnin' | https://open.spotify.com/track/4nXkbcTj3nyww1cHkw5RAP
+1973 | Mocedades | Eres Tú | https://open.spotify.com/track/5MWUstMMH2rcxqTSkEeTtP
+1973 | Los Mirlos | La Danza de los Mirlos | https://open.spotify.com/track/0AnwIwxt96ERVRohy7hcnU
+1973 | Michael Jackson | Up Again | https://open.spotify.com/track/3A1X3UmSY2WyVP9IWosuWx
+1973 | Redbone | Day to Day Life / Chant Wovoka | https://open.spotify.com/track/3tveOMsQeTXkKzfc35ntqS
+1973 | Blue Swede, Björn Skifs | Hooked on a Feeling | https://open.spotify.com/track/17pOLaBouf2EleJjsHfJSg
+1974 | Cecilia | Un Ramito de Violetas | https://open.spotify.com/track/2A7VrlgK0LGKF4Gx8IFnEr
+1974 | La Dimensión Latina, Oscar D'León | Llorarás | https://open.spotify.com/track/0zDO5avDZSXRwWzfuguIRb
+1974 | Camilo Sesto | ¿Quieres Ser Mi Amante? | https://open.spotify.com/track/1Y7q2zwCBjt9zgIHZ0Ku7J
+1974 | Antônio Carlos Jobim, Elis Regina | Águas de Março | https://open.spotify.com/track/0oEbCQvG8L9vzh6yoxrPJx
+1975 | Diego Verdaguer | Volveré | https://open.spotify.com/track/0ccJhHqaQM1SzA7xVA4Mqi
+1975 | Queen | Bohemian Rhapsody | https://open.spotify.com/track/1yslmgUcM2AOkOPS4sl3QV
+1976 | Chicago | If You Leave Me Now | https://open.spotify.com/track/0KMGxYKeUzK9wc5DZCt3HT
+1976 | Elton John, Kiki Dee | Don't Go Breaking My Heart | https://open.spotify.com/track/5nPdMALTEd7HOjn16oNf2X
+1976 | Albert Hammond | Échame a Mí la Culpa | https://open.spotify.com/track/01LHmbTALqwnoGWT3gZPYH
+1976 | ABBA | Dancing Queen | https://open.spotify.com/track/0GjEhVFGZW8afUYGChu3Rr
+1976 | Eagles | Hotel California | https://open.spotify.com/track/40riOy7x9W7GXjyGp4pjAv
+1976 | Silver | Right On Time | https://open.spotify.com/track/62nXfadbCPuich9yVn5Pth
+1977 | Roberto Carlos | Amigo | https://open.spotify.com/track/4CKIoO64EM5M37TkshbaQE
+1978 | Willie Colón, Rubén Blades | Pedro Navaja | https://open.spotify.com/track/7aKs8kWKKau0SDgaeyZMAX
+1978 | Paloma San Basilio | Beso a Beso... Dulcemente | https://open.spotify.com/track/5eaXn0FnkKRC2xE7LRsK9Q
+1978 | Julio Iglesias | Quiéreme Mucho | https://open.spotify.com/track/1oBYY1qxWRkeYr94yl5rMS
+1979 | Supertramp | The Logical Song | https://open.spotify.com/track/3T6R0ppqCnUW6iJhtUYhO3
+1979 | Ángela Carrasco | Quererte a Ti | https://open.spotify.com/track/4dRr0TfZQmZF2waLzRzoQo
+1979 | Earth, Wind & Fire, The Emotions | Boogie Wonderland | https://open.spotify.com/track/6ztstiyZL6FXzh4aG46ZPD
+1979 | Pink Floyd | Another Brick in the Wall, Pt. 2 | https://open.spotify.com/track/4gMgiXfqyzZLMhsksGmbQV
+1982 | José Luis Perales | ¿Y Cómo Es Él? | https://open.spotify.com/track/0UUJju7jtTViPCdauXKVZ1
+1983 | Dyango | Corazón Mágico | https://open.spotify.com/track/4n6ytzPPOlp7ZsESYZ0DIz
+1984 | Miguel Bosé | Amante Bandido | https://open.spotify.com/track/24yTPZXispM0aKaUHxLONo
+1997 | Buena Vista Social Club | Dos Gardenias | https://open.spotify.com/track/5uYZdzzxy7q3svSWbTysqR
