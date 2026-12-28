@@ -18,7 +18,7 @@
 
   const app = {
     screen: 'home', role: null, code: '', online: false, status: '', view: null, sound: { playing: false },
-    link: null, musicDev: null, state: null, history: [], devices: new Set(), listText: store.get('songs'), net: null
+    link: null, musicDev: null, state: null, history: [], devices: new Set(), listText: store.get('songs', ''), builtIn: store.get('builtin', ''), off: store.get('off', []), recent: store.get('recent', false), net: null
   };
   let ui = {}, lastKey = '', autosave = null;
 
@@ -45,7 +45,10 @@
   }
 
   // ---------- host ----------
-  const readySongs = () => E.parseSongs(app.listText || '').songs.filter(s => M.source(s));
+  const RECENT = 2000;
+  const allSongs = () => E.allSongs(app.builtIn, app.listText).filter(s => M.source(s));
+  const inYears = s => !app.recent || s.year >= RECENT;
+  const readySongs = () => allSongs().filter(s => inYears(s) && !app.off.includes(s.set));
   const save = () => { if (app.role === 'host') store.set('game', { code: app.code, state: app.state, musicDev: app.musicDev }); };
 
   // Only the phone that plays the music gets the Spotify link.
@@ -175,16 +178,32 @@
   }
 
   function songs() {
-    const r = E.parseSongs(app.listText || ''), ok = r.songs.filter(s => M.source(s)).length;
-    return `<div class="top">${btn('back', 'Back', 'quiet')}<span>${plural(r.songs.length, 'song')}, ${ok} ready to play</span></div>
+    const r = E.parseSongs(app.listText), notReady = r.songs.filter(s => !M.source(s)).length, sets = countSets(allSongs());
+    return `<div class="top">${btn('back', 'Back', 'quiet')}<span>${plural(allSongs().length, 'song')} ready to play</span></div>
     <h2>Song list</h2>
+    <p>${sets.map(([name, n]) => `${esc(name)}: ${n}`).join(', ')}</p>
     <p class="soft">In Spotify, tap Share on a song, copy the link and add it here. The year should be the one the song first came out, not a remaster.</p>
     <div class="panel"><h3>Add one song</h3>${field('nArtist', 'Artist')}${field('nTitle', 'Title')}
-      <div class="row">${field('nYear', 'Year', 'inputmode="numeric" maxlength="4"')}${field('nSrc', 'Spotify link')}</div>${btn('addSong', 'Add song')}</div>
-    <label>One song per line: year | artist | title<textarea id="list" spellcheck="false" autocapitalize="off">${esc(app.listText || '')}</textarea></label>
+      <div class="row">${field('nYear', 'Year', 'inputmode="numeric" maxlength="4"')}${field('nSrc', 'Spotify link')}</div>${field('nSet', 'Music set (optional)', 'list="sets" placeholder="My songs"')}<datalist id="sets">${sets.map(([name]) => `<option value="${esc(name)}">`).join('')}</datalist>${btn('addSong', 'Add song')}</div>
+    <label>Songs you added, one per line: year | artist | title | link<textarea id="list" spellcheck="false" autocapitalize="off" placeholder="[Name of a set]&#10;1999 | Artist | Title | Spotify link">${esc(app.listText)}</textarea></label>
+    ${notReady ? `<p class="small no">${plural(notReady, 'song')} you added ${notReady > 1 ? 'have' : 'has'} no Spotify link or music file yet.</p>` : ''}
     ${r.errors.length ? `<div class="panel"><h3 class="no">${plural(r.errors.length, 'line')} to fix</h3>${r.errors.slice(0, 8).map(e => `<p class="small">Line ${e.line}: ${esc(e.text)}</p>`).join('')}<p class="small soft">Each line needs a four-digit year, an artist and a title.</p></div>` : ''}
     ${btn('music', M.files.size ? `Add more music files (${M.files.size} chosen)` : 'Use music files from this phone')}
     <div class="row">${btn('import', 'Open a .txt or .csv file')}${btn('export', 'Save as .txt')}</div>`;
+  }
+
+  const countSets = list => [...list.reduce((m, s) => m.set(s.set, (m.get(s.set) || 0) + 1), new Map())];
+
+  // The music sets that the host switches on and off.
+  function setPicker(n, teams) {
+    const every = allSongs(), counts = new Map(countSets(every.filter(inYears)));
+    const row = (a, on, name, note, v = '') => btn(a, `<span class="tick" aria-hidden="true"></span><b>${esc(name)}</b><span>${note}</span>`, 'set', `aria-pressed="${on}" ${v}`);
+    return `<div class="panel"><h2>Music sets</h2>${every.length ? `<p class="soft small">Tap a set to switch it on or off.</p>
+      <div class="sets">${countSets(every).map(([name]) => row('set', !app.off.includes(name), name, plural(counts.get(name) || 0, 'song'), `data-v="${esc(name)}"`)).join('')}</div>
+      ${row('recent', app.recent, `Only ${RECENT} and newer`, 'all sets')}
+      <p><b>${plural(n, 'song')}</b> in this game.</p>` : '<p>No songs are ready yet. Add songs with Spotify links to the list.</p>'}
+      ${every.length && n < teams * 12 ? '<p class="small soft">For a full game, aim for at least 12 songs per team.</p>' : ''}
+      ${btn('songs', 'Add or edit songs')}</div>`;
   }
 
   function lobby(v) {
@@ -197,8 +216,7 @@
     <div class="panel"><h2>Teams</h2>${teams ? `<ul class="list">${teams}</ul><p class="small soft">Turns go from top to bottom, so use the order you are sitting in.</p>` : '<p class="soft">No teams yet.</p>'}
       ${field('name', v.teams.some(t => t.mine) ? 'Add another team on this phone' : 'Your team name', 'maxlength="18"')}${btn('addTeam', 'Add team', v.teams.some(t => t.mine) ? '' : 'main')}</div>
     ${musicPhone()}
-    ${host ? `<div class="panel"><h2>Songs</h2><p>${n ? `${plural(n, 'song')} ready to play.` : 'No songs are ready yet. Add songs with Spotify links to the list.'}</p>${n && n < v.teams.length * 12 ? '<p class="small soft">For a full game, aim for at least 12 songs per team.</p>' : ''}
-      ${btn('songs', 'Edit song list')}</div>
+    ${host ? `${setPicker(n, v.teams.length)}
       <div class="bar">${btn('start', 'Start the game', 'main', v.teams.length > 1 && n > v.teams.length ? '' : 'disabled')}</div>` : ''}
     ${btn('leave', host ? 'Close the room' : 'Leave', 'quiet')}`;
   }
@@ -373,15 +391,17 @@
     back: () => { app.screen = app.back || 'home'; if (app.role === 'host') publish(); else render(); },
     music: () => $('#pickMusic').click(),
     import: () => $('#pickList').click(),
-    export: () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([app.listText || ''], { type: 'text/plain' })); a.download = 'songs.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); },
+    export: () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([app.listText], { type: 'text/plain' })); a.download = 'songs.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); },
     addSong: () => {
-      const s = { year: ui.nYear, artist: ui.nArtist, title: ui.nTitle, src: ui.nSrc }, l = E.formatSong(s);
+      const s = { year: ui.nYear, artist: ui.nArtist, title: ui.nTitle, src: ui.nSrc }, l = E.formatSong(s), set = E.clean(ui.nSet || '').replace(/[[\]]/g, '');
       if (!E.parseSongs(l).songs.length) return toast('Write an artist, a title and a four-digit year.');
-      setList(((app.listText || '').trimEnd() + '\n' + l).trimStart() + '\n'); ui.nYear = ui.nArtist = ui.nTitle = ui.nSrc = ''; toast('Song added.'); render();
+      setList(E.addToList(app.listText, set ? [`[${set}]`, l] : [l])); ui.nYear = ui.nArtist = ui.nTitle = ui.nSrc = ''; toast('Song added.'); render();
     },
     addTeam: () => { const n = ui.name; if (!E.clean(n)) return toast('Write a team name first.'); ui.name = ''; move({ type: 'addTeam', name: n }); },
     remove: d => move({ type: 'removeTeam', team: d.v }),
     up: d => move({ type: 'moveTeam', team: d.v, dir: -1 }),
+    set: d => { app.off = app.off.includes(d.v) ? app.off.filter(x => x !== d.v) : [...app.off, d.v]; store.set('off', app.off); render(); },
+    recent: () => { app.recent = !app.recent; store.set('recent', app.recent); render(); },
     start: () => move({ type: 'start', songs: readySongs() }),
     slot: d => { ui[d.pick] = +d.v; render(); },
     musicHere: () => { if (app.role === 'host') { app.musicDev = device; publish(); } else app.net.send({ t: 'music' }); },
@@ -437,8 +457,8 @@
     const list = [...e.target.files]; e.target.value = '';
     if (!list.length) return;
     toast('Reading your music files.');
-    const r = await M.addFiles(list, app.listText || '');
-    if (r.lines.length) setList(((app.listText || '').trimEnd() + '\n' + r.lines.join('\n')).trimStart() + '\n');
+    const r = await M.addFiles(list, app.builtIn + '\n' + app.listText);
+    if (r.lines.length) setList(E.addToList(app.listText, r.lines));
     toast(r.missing ? `${plural(list.length, 'file')} added. ${r.missing} need a year or artist in the song list.` : `${plural(list.length, 'file')} added.`);
     if (app.state && app.state.current && !M.loaded && !['reveal', 'over', 'lobby'].includes(app.state.phase)) cue();
     if (app.role === 'host') publish(); else render();
@@ -452,9 +472,9 @@
     const n = csv.length || E.parseSongs(t).songs.length;
     if (!n) return toast('No songs were found in that file.');
     // Adds the new songs and keeps the ones already there.
-    const have = new Set(E.parseSongs(app.listText || '').songs.map(s => E.formatSong({ ...s, src: '' })));
+    const have = new Set(E.parseSongs(app.listText).songs.map(s => E.formatSong({ ...s, src: '' })));
     const fresh = t.split(/\r?\n/).filter(l => { const s = E.parseSongs(l).songs[0]; return !s || !have.has(E.formatSong({ ...s, src: '' })); });
-    setList(((app.listText || '').trimEnd() + '\n' + fresh.join('\n')).trimStart());
+    setList(E.addToList(app.listText, fresh));
     toast(`${plural(n, 'song')} read from the file.`); render();
   });
 
@@ -462,7 +482,9 @@
   addEventListener('pagehide', save);
 
   async function boot() {
-    if (app.listText == null) app.listText = await fetch('songs.txt').then(r => r.ok ? r.text() : '').catch(() => '');
+    // Always takes the newest built-in list. Without a connection, the last one still works.
+    const text = await fetch('songs.txt', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').catch(() => '');
+    if (text) { app.builtIn = text; store.set('builtin', text); }
     const c = location.hash.slice(1);
     if (/^[A-Za-z]{4}$/.test(c)) enter(c); else render();
   }

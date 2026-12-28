@@ -1,6 +1,119 @@
 # One song per line:  year | artist | title | Spotify link
+# A line like [Latin] starts a music set. Every song below it belongs to that set.
 # Use the year this version first came out. For a cover or remix, that is the year of the cover or remix.
 # Lines that start with # are ignored.
+
+[Latin]
+1962 | Tito Puente | Oye Como Va | https://open.spotify.com/track/73uEbChpBB29ttwVnwuNVE
+1964 | Stan Getz, João Gilberto, Astrud Gilberto | The Girl from Ipanema | https://open.spotify.com/track/6gfKHUGFBRiGe3bqmnOqFR
+1964 | Eydie Gormé, Los Panchos | Sabor a Mí | https://open.spotify.com/track/0Hja9zlVQHC768PsPjWscW
+1966 | Sergio Mendes & Brasil '66 | Mas Que Nada | https://open.spotify.com/track/2AX8asCpJSCGnPVlRIopVa
+1966 | The Sandpipers | Guantanamera | https://open.spotify.com/track/6Z6bFqqxhHS53Z5SqT0exe
+1970 | José José | El Triste | https://open.spotify.com/track/0aTMBEfPCCkKkneU6gLmDD
+1970 | Santana | Oye Como Va | https://open.spotify.com/track/5u6y4u5EgDv0peILf60H5t
+1973 | Mocedades | Eres Tú | https://open.spotify.com/track/5MWUstMMH2rcxqTSkEeTtP
+1976 | Héctor Lavoe | Periódico de Ayer | https://open.spotify.com/track/3Hv1DCU3Z0mPJa7UjqD0IG
+1978 | Willie Colón, Rubén Blades | Pedro Navaja | https://open.spotify.com/track/7aKs8kWKKau0SDgaeyZMAX
+1984 | Juan Gabriel | Querida | https://open.spotify.com/track/5ySxlyvySBhIEvoO2xx7uT
+1985 | Miami Sound Machine, Gloria Estefan | Conga | https://open.spotify.com/track/3FdHgoJbH3DXNtGLh56pFu
+1986 | Daniela Romo | De Mí Enamórate | https://open.spotify.com/track/2LCHhVKBQ1EcwjVkJs32Ow
+1987 | Ana Gabriel | Ay Amor | https://open.spotify.com/track/0fC6Szw2CX8XZYsydOLmVC
+1988 | Rocío Dúrcal | Como Tu Mujer | https://open.spotify.com/track/6ljWmeDCoqgIFOVKVmKEmu
+1992 | Ana Gabriel | Evidencias | https://open.spotify.com/track/5YndFYZkywO0F5taLwCEQR
+1994 | Selena | Amor Prohibido | https://open.spotify.com/track/2cjiRQZu9V17rJZkvMuT1J
+1994 | Selena | No Me Queda Más | https://open.spotify.com/track/2stxwFkmW2kZ6SuyJGO5q8
+1997 | Alejandro Fernández | Si Tú Supieras | https://open.spotify.com/track/25eJZxXQPVGktyLMyenMwR
+1998 | Elvis Crespo | Suavemente | https://open.spotify.com/track/7cpFmkNmh3MM0WqXPSbs9f
+2000 | Son By Four | A Puro Dolor | https://open.spotify.com/track/28upjDakWVnHAgW2anm273
+2002 | Chayanne | Y Tú Te Vas | https://open.spotify.com/track/7zuwr7YqqpveNtxlKe1vn6
+2005 | Shakira, Alejandro Sanz | La Tortura | https://open.spotify.com/track/67Dt9WPblZ07Szrz11TeBA
+2007 | Flex | Te Quiero | https://open.spotify.com/track/0yrvmIafnxkkMCMAIaDgiQ
+2008 | Luis Fonsi | No Me Doy por Vencido | https://open.spotify.com/track/6ztMOMCtWcKZgMTiNfP9bC
+2013 | Romeo Santos | Propuesta Indecente | https://open.spotify.com/track/5PycBIeabfvX3n9ILG7Vrv
+2014 | Enrique Iglesias, Descemer Bueno, Gente De Zona | Bailando | https://open.spotify.com/track/32lm3769IRfcnrQV11LO4E
+2015 | Nicky Jam, Enrique Iglesias | El Perdón | https://open.spotify.com/track/7qCAVkHWZkF44OzOUKf8Cr
+2017 | Luis Fonsi, Daddy Yankee | Despacito | https://open.spotify.com/track/7CUYHcu0RnbOnMz4RuN07w
+2019 | Black Eyed Peas, J Balvin | RITMO (Bad Boys For Life) | https://open.spotify.com/track/6cy3ki60hLwimwIje7tALf
+2020 | Bad Bunny, Jhayco | DÁKITI | https://open.spotify.com/track/4MzXwWMhyBbmu6hOcLVD49
+2022 | Bad Bunny, Chencho Corleone | Me Porto Bonito | https://open.spotify.com/track/6Sq7ltF9Qa7SNFBsV5Cogx
+2023 | Eslabon Armado, Peso Pluma | Ella Baila Sola | https://open.spotify.com/track/3dnP0JxCgygwQH9Gm7q7nb
+2024 | FloyyMenor, Cris MJ | Gata Only | https://open.spotify.com/track/6XjDF6nds4DE2BBbagZol6
+2025 | Bad Bunny | DtMF | https://open.spotify.com/track/3sK8wGT43QFpWrvNQsrQya
+
+[USA]
+1960 | Chubby Checker | The Twist | https://open.spotify.com/track/3IQ8BtO76cMEIfZxPgUIlg
+1961 | Ben E. King | Stand by Me | https://open.spotify.com/track/7jmHyHMEqm9MJWiMAneF05
+1963 | The Beatles | I Want to Hold Your Hand | https://open.spotify.com/track/4pbG9SUmWIvsROVLF0zF9s
+1965 | Bob Lind | Elusive Butterfly | https://open.spotify.com/track/3kZQHaqVE0ACZxruPJzL1i
+1965 | The Rolling Stones | (I Can't Get No) Satisfaction | https://open.spotify.com/track/2PzU4IB8Dr6mxV3lHuaG34
+1966 | Sam the Sham & the Pharaohs | Li'l Red Riding Hood | https://open.spotify.com/track/73Sk2zDTBUg0PnqAh98gic
+1967 | Georgie Fame | The Ballad of Bonnie and Clyde | https://open.spotify.com/track/5JRxw1FpVfZLm3K7lK1goc
+1967 | Aretha Franklin | Respect | https://open.spotify.com/track/7s25THrKz86DM225dOYwnr
+1968 | The Doors | Hello, I Love You | https://open.spotify.com/track/3bWGaqVeYKMlLss40mPgNn
+1969 | The Archies | Sugar, Sugar | https://open.spotify.com/track/3joeQA8GGsVOf2lfgsGAtq
+1970 | Creedence Clearwater Revival | Up Around the Bend | https://open.spotify.com/track/36gPq8WG7tDxrblyGVUCiT
+1971 | Don McLean | Vincent | https://open.spotify.com/track/0VNzEY1G4GLqcNx5qaaTl6
+1972 | Bill Withers | Lean on Me | https://open.spotify.com/track/3q14YhJwLZ88UHXLz4MCrg
+1973 | Bachman-Turner Overdrive | Takin' Care of Business | https://open.spotify.com/track/7K05XIE1yclQHVj9u2mXEy
+1974 | Eric Clapton | I Shot the Sheriff | https://open.spotify.com/track/0UOxp1BpnD8uPQMKU4wKjz
+1976 | Wings | Silly Love Songs | https://open.spotify.com/track/37mLjAztlLCv5I6UFB6V5g
+1976 | Bee Gees | You Should Be Dancing | https://open.spotify.com/track/1yZJzpBOacWRwACrRBRoLh
+1977 | Bee Gees | Stayin' Alive | https://open.spotify.com/track/13SpmZVSu9m6SmsQuCYpF3
+1978 | Frankie Valli | Grease | https://open.spotify.com/track/74t6ZmO6Vzq553l2zRgdhs
+1978 | John Travolta, Olivia Newton-John | You're the One That I Want | https://open.spotify.com/track/0B9x2BRHqj3Qer7biM3pU3
+1979 | Pink Floyd | Another Brick in the Wall, Pt. 2 | https://open.spotify.com/track/4gMgiXfqyzZLMhsksGmbQV
+1980 | Pete Townshend | Let My Love Open the Door | https://open.spotify.com/track/0otlwsD3mSogk7VJCTp6Kg
+1981 | George Benson | Turn Your Love Around | https://open.spotify.com/track/6a899bXlCuViXW2Qs8Rdqo
+1983 | Elton John | I Guess That's Why They Call It the Blues | https://open.spotify.com/track/23l1kVpqMVREiwU1YAlcr4
+1984 | Chicago | Hard Habit to Break | https://open.spotify.com/track/58ad5AATQGQxXa5vgUiYsW
+1985 | Robert Palmer | Addicted to Love | https://open.spotify.com/track/5RKO2DLADKAgXfwxxKWIF6
+1985 | John Mellencamp | R.O.C.K. in the U.S.A. | https://open.spotify.com/track/0lqfBvf1Gqmmt3l5Qeirlm
+1987 | Terence Trent D'Arby | Wishing Well | https://open.spotify.com/track/03um9pJ7fVPbIOgAfbdfqo
+1987 | Rick Astley | Together Forever | https://open.spotify.com/track/00isIFJWVpXIQ8HkGICSQp
+1989 | Rod Stewart | Downtown Train | https://open.spotify.com/track/2PHP74YV9YBYrka43K5tCI
+1989 | Janet Jackson | Rhythm Nation | https://open.spotify.com/track/4nTYxxF8iWBq54LO3dBUie
+1990 | Madonna | Vogue | https://open.spotify.com/track/1oE3n4VAn4of5vlVzJGynm
+1991 | Michael Jackson | Remember the Time | https://open.spotify.com/track/52yW8YAEwKcUZZVcflq3Fw
+1992 | Jade | I Wanna Love You | https://open.spotify.com/track/2BDRHFw5170t2kRHD3uEMU
+1993 | Céline Dion | The Power of Love | https://open.spotify.com/track/5kK1Iru9ogP3Iy1zsANU1n
+1994 | Mariah Carey | All I Want for Christmas Is You | https://open.spotify.com/track/0bYg9bo50gSsH3LtXe2SQn
+1995 | Whitney Houston, CeCe Winans | Count on Me | https://open.spotify.com/track/7mVV7fepIMUAE4FDyihupV
+1996 | Spice Girls | Wannabe | https://open.spotify.com/track/1Je1IMUlBXcx1Fz0WE7oPT
+1997 | Destiny's Child, Wyclef Jean | No, No, No Pt. 2 | https://open.spotify.com/track/5kHgrRO3hMDPehtH9VhYQc
+1999 | Jessica Simpson | I Wanna Love You Forever | https://open.spotify.com/track/16VGEx3OopJ4WSszD7Hse5
+2000 | 3 Doors Down | Kryptonite | https://open.spotify.com/track/6ZOBP3NvffbU4SZcrnt1k6
+2001 | Alicia Keys | A Woman's Worth | https://open.spotify.com/track/1NRorokmYEtr1koWybvaE4
+2002 | Eminem | Lose Yourself | https://open.spotify.com/track/6GkTKjv1XbFVdI2D8vvDPu
+2004 | Avril Lavigne | My Happy Ending | https://open.spotify.com/track/4SgbUaGlOe4sdOs3YfupWy
+2004 | James Blunt | You're Beautiful | https://open.spotify.com/track/3vsNteZn6E5qBSSBO78W7b
+2007 | Sara Bareilles | Love Song | https://open.spotify.com/track/4E6cwWJWZw2zWf7VFbH7wf
+2007 | Chris Brown, T-Pain | Kiss Kiss | https://open.spotify.com/track/3l1oZgO8rfDWKY60D9VU6l
+2009 | Jason Derulo | In My Head | https://open.spotify.com/track/1l5hAbKbMmaWf88WaH7Jo1
+2009 | Miley Cyrus | Party in the U.S.A. | https://open.spotify.com/track/3E7dfMvvCLUddWissuqMwr
+2010 | Katy Perry | Firework | https://open.spotify.com/track/4r6eNCsrZnQWJzzvFh4nlg
+2011 | Adele | Someone Like You | https://open.spotify.com/track/1zwMYTA5nlNjZxYrvBB2pV
+2012 | Chris Brown | Don't Wake Me Up | https://open.spotify.com/track/2TUbhuh5tUcf8IKWAP6GkK
+2012 | Passenger | Let Her Go | https://open.spotify.com/track/1KxwZYyzWNyZSRyErj2ojT
+2013 | Eminem, Rihanna | The Monster | https://open.spotify.com/track/3aUp8U4MNWctRXlY5MPysv
+2015 | Adele | When We Were Young | https://open.spotify.com/track/6O5TrlFWTYvznd9fMC0VvU
+2016 | Justin Timberlake | Can't Stop the Feeling! | https://open.spotify.com/track/6JV2JOEocMgcZxYSZelKcc
+2017 | Portugal. The Man | Feel It Still | https://open.spotify.com/track/6QgjcU0zLnzq5OrUoSZ3OK
+2017 | Måneskin | Beggin' | https://open.spotify.com/track/3Wrjm47oTz2sjIgck11l5e
+2018 | Lady Gaga, Bradley Cooper | Shallow | https://open.spotify.com/track/2VxeLyX666F8uXCJ0dZF8B
+2019 | Blake Shelton, Gwen Stefani | Nobody but You | https://open.spotify.com/track/5M8goiFYynmNxhueYW6grR
+2020 | Glass Animals | Heat Waves | https://open.spotify.com/track/3USxtqRwSYz57Ewm6wWRMp
+2021 | Olivia Rodrigo | Good 4 U | https://open.spotify.com/track/4ZtFanR9U6ndgddUvNcjcG
+2022 | Beyoncé | Cuff It | https://open.spotify.com/track/1xzi1Jcr7mEi9K2RfzLOqS
+2023 | Dasha | Austin (Boots Stop Workin') | https://open.spotify.com/track/69wVo2cAAD7O9XSpSpTBAu
+2023 | Chappell Roan | Hot to Go! | https://open.spotify.com/track/3j6CeoBBlm40Msn1JE1SPD
+2024 | Benson Boone | Beautiful Things | https://open.spotify.com/track/6tNQ70jh4OwmPGpYy6R2o9
+2024 | Billie Eilish | Birds of a Feather | https://open.spotify.com/track/6dOtVTDdiauQNBQEDOtlAB
+2024 | Shaboozey | A Bar Song (Tipsy) | https://open.spotify.com/track/2FQrifJ1N335Ljm3TjTVVf
+2024 | ROSÉ, Bruno Mars | APT. | https://open.spotify.com/track/5vNRhkKd0yEAg8suGBpjeY
+2025 | Alex Warren | Ordinary | https://open.spotify.com/track/6qqrTXSdwiJaq8SO0X2lSe
+2025 | HUNTR/X | Golden | https://open.spotify.com/track/1CPZ5BxNNd0n0nF4Orb9JS
+
+[World hits]
 1975 | Queen | Bohemian Rhapsody | https://open.spotify.com/track/1yslmgUcM2AOkOPS4sl3QV
 1976 | ABBA | Dancing Queen | https://open.spotify.com/track/0GjEhVFGZW8afUYGChu3Rr
 1982 | Michael Jackson | Billie Jean | https://open.spotify.com/track/7J1uxwnxfQLu4APicE5Rnj
@@ -9,8 +122,8 @@
 1991 | Nirvana | Smells Like Teen Spirit | https://open.spotify.com/track/5ghIJDpPoe3CfHMGu71E6T
 1995 | Coolio, L.V. | Gangsta's Paradise | https://open.spotify.com/track/1DIXPcTDzTj8ZMHt3PDt8p
 1998 | Britney Spears | ...Baby One More Time | https://open.spotify.com/track/3MjUtNVVq3C8Fn0MP3zhXa
-2003 | Outkast | Hey Ya! | https://open.spotify.com/track/1v7voZ756z0f59LkxQ31c6
-2006 | Amy Winehouse | Rehab | https://open.spotify.com/track/2BFEJNeE3PQ6Um4BSH8CLN
+2003 | Outkast | Hey Ya! | https://open.spotify.com/track/2R9U8R4ZcOoDWg3jjHjQLr
+2006 | Amy Winehouse | Rehab | https://open.spotify.com/track/1L5tZi0izXsi5Kk5OJf4W0
 2009 | Lady Gaga | Bad Romance | https://open.spotify.com/track/0SiywuOBRcynK0uKGWdCnn
 2013 | Avicii | Wake Me Up | https://open.spotify.com/track/0nrRP2bk19rLc0orkWPQk2
 2017 | Ed Sheeran | Shape of You | https://open.spotify.com/track/7qiZfU4dY1lWllzX7mPBI3

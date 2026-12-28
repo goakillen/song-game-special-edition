@@ -307,11 +307,16 @@
   // ---- Song list ----
   // 1987 | Artist | Title | file name or Spotify link (optional)
   // Title - Artist (1987)
+  const heading = line => (line.match(/^\[\s*(.+?)\s*\]$/) || [])[1];
+
+  // Reads a song list. A line like [Latin] puts the songs below it in that set.
   function parseSongs(txt) {
     const songs = [], errors = [], seen = new Set();
+    let set = '';
     String(txt).replace(/^\uFEFF/, '').split(/\r?\n/).forEach((raw, i) => {
       const line = raw.trim();
       if (!line || line.startsWith('#')) return;
+      if (heading(line)) { set = clean(heading(line)); return; }
       let y, artist, title, src = '';
       if (line.includes('|')) {
         const p = line.split('|').map(clean);
@@ -327,9 +332,42 @@
       const key = norm(artist) + '|' + norm(title);
       if (key !== '|' && seen.has(key)) return;
       seen.add(key);
-      songs.push({ year, artist: clean(artist), title: clean(title), src: clean(src) });
+      songs.push({ year, artist: clean(artist), title: clean(title), src: clean(src), ...(set && { set }) });
     });
     return { songs, errors };
+  }
+
+  // Adds lines to a song list. Songs under a [heading] join the set with that name.
+  function addToList(text, lines) {
+    const out = String(text || '').trimEnd().split(/\r?\n/).filter((l, i, all) => l || all.length > 1);
+    let set = '';
+    for (const raw of lines) {
+      const line = raw.trim();
+      if (!line) continue;
+      if (heading(line)) { set = clean(heading(line)); continue; }
+      let at = 0;
+      if (set) {
+        at = out.findIndex(l => norm(heading(l.trim()) || '') === norm(set) && heading(l.trim())) + 1;
+        if (!at) at = out.push(...(out.length ? ['', `[${set}]`] : [`[${set}]`]));
+      }
+      let end = out.findIndex((l, i) => i >= at && heading(l.trim()));
+      if (end < 0) end = out.length;
+      while (end > at && !out[end - 1].trim()) end--;
+      out.splice(end, 0, line);
+    }
+    return out.length ? out.join('\n') + '\n' : '';
+  }
+
+  // The built-in songs plus the ones added on this phone. An added line replaces the same built-in song.
+  function allSongs(builtIn, own) {
+    const key = s => norm(s.artist) + '|' + norm(s.title), list = parseSongs(builtIn).songs;
+    const at = new Map(list.map((s, i) => [key(s), i]));
+    for (const s of parseSongs(own).songs) {
+      const i = key(s) === '|' ? undefined : at.get(key(s));
+      if (i === undefined) list.push({ ...s, set: s.set || 'My songs' });
+      else list[i] = { ...s, src: s.src || list[i].src, set: s.set || list[i].set || 'My songs' };
+    }
+    return list.map(s => ({ ...s, set: s.set || 'My songs' }));
   }
 
   // Reads a playlist saved by Exportify. The year is the album's, so it can be a later release.
@@ -378,6 +416,6 @@
     return hits.length ? hits[0].n : null;
   }
 
-  root.Engine = { newGame, act, view, parseSongs, parseCsv, formatSong, matchFile, judge, judgeArtist, fits, norm, clean };
+  root.Engine = { newGame, act, view, parseSongs, addToList, allSongs, parseCsv, formatSong, matchFile, judge, judgeArtist, fits, norm, clean };
   if (typeof module !== 'undefined') module.exports = root.Engine;
 })(typeof window !== 'undefined' ? window : globalThis);

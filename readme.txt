@@ -11,7 +11,8 @@ HOW TO START
 2. The others scan the QR code, or open the same address and type the room code.
 3. Each team writes its name. Put the teams in the order you are sitting in.
 4. Choose the music phone (see below).
-5. Tap "Start the game". Every team gets 1 card and 3 tokens.
+5. Choose the music sets (see below).
+6. Tap "Start the game". Every team gets 1 card and 3 tokens.
 
 Several teams can share one phone. The game then says who to pass it to.
 
@@ -61,9 +62,29 @@ Winning: when a team has 10 cards, the round is played to the end. If several te
 they all stay in.
 
 
+MUSIC SETS
+----------
+The host switches sets on and off in the room before the game starts. "Only 2000 and
+newer" can be combined with any set. The phone remembers your choice.
+
+The game comes with three sets: Latin, USA and World hits. To make a new set, write its
+name in square brackets on its own line and put its songs below it:
+
+    [Balkan]
+    1999 | Artist | Title | Spotify link
+
+The new set then shows up in the room by itself.
+
+
 ADDING SONGS
 ------------
-Tap "Song list" on the start page, or edit songs.txt. One song per line:
+There are two places:
+- songs.txt on GitHub is the built-in list that everybody gets. Change it there to add,
+  fix or remove songs for good.
+- "Song list" in the game adds songs on one phone only. Do it on the host phone. If you
+  add a song that is already built in, your line replaces it.
+
+One song per line:
 
     year | artist | title | Spotify link
 
@@ -76,8 +97,8 @@ Example:
 - "Open a .txt or .csv file" adds songs from a file and keeps the ones you have. It also
   reads playlists saved with Exportify (exportify.app). Check those years, because
   Spotify gives the year of the album, which can be a later collection.
-- "Save as .txt" makes a copy. The list is saved in the browser of the phone you edit it
-  on, so edit it on the host phone.
+- "Save as .txt" makes a copy of the songs you added. To give them to everybody, paste them
+  into songs.txt on GitHub.
 - You can also use music files stored on the host phone. They play inside the game, so
   the title stays hidden and no Spotify is needed.
 - Plan at least 12 songs per team.
@@ -105,7 +126,7 @@ engine.js    the rules: placing, challenges, votes, tokens, winning, reading son
 music.js     finds and plays a song, and reads details from music files
 net.js       connects the phones to the host
 app.js       the screens and buttons
-songs.txt    the first song list a phone sees
+songs.txt    the built-in songs, sorted into music sets
 vendor/      two free libraries: PeerJS (connection) and qrcode-generator (QR code)
 fonts/       the two typefaces, Bowlby One and Rubik
 

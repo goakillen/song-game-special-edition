@@ -66,3 +66,12 @@ details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;c
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .count{font:150px/1 "Bowlby One",sans-serif;color:var(--gold);text-align:center}main a{color:var(--gold)}
 .panel~.disc,h2+.disc,h2+p+.disc{--s:150px}
+
+/* music sets */
+.sets{display:grid;gap:8px}
+.set{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;background:var(--deep);text-align:left;color:var(--soft)}
+.set b{flex:1;overflow-wrap:anywhere}.set span{font-weight:500;font-size:14px}
+.tick{flex:0 0 24px;height:24px;border-radius:7px;border:2px solid #a97f77;display:grid;place-items:center}
+.set[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 0 0 2px var(--gold)}
+.set[aria-pressed=true] .tick{background:var(--gold);border-color:var(--gold)}
+.set[aria-pressed=true] .tick::after{content:"";width:6px;height:11px;margin-top:-3px;border:solid #2b0c13;border-width:0 3px 3px 0;transform:rotate(45deg)}
